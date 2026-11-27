@@ -32,6 +32,12 @@ public class InventoryManager {
     
     // 3.Smart Business Logic: Process a Sale (Billing)
     public void sellProduct(int productId, int quantityToBuy) {
+    	 // Guard check against zero or negative quantities
+        if (quantityToBuy <= 0) {
+            System.out.println("Error: Quantity to buy must be greater than zero.");
+            return;
+        }
+
     	for(Product p : productList) {
     		
     		//Check if the ID matches the product you want to buy!
