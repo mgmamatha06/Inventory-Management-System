@@ -26,6 +26,6 @@ public int getStockQuantity() {	return stockQuantity;}
 //Setter
 public void setStockQuantity(int stockQuantity) {this.stockQuantity = stockQuantity;}
 
-public void displayProduct() {	System.out.println("ID: " + id+ "Name: " + name +" Price: " + price+ "StockQuantity: " + stockQuantity);
+public void displayProduct() {	System.out.println("ID: " + id + "Name: " + name + " Price: " + price + "StockQuantity: " + stockQuantity);
 }
 }

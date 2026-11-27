@@ -1,4 +1,5 @@
 import java.util.*;
+import java.io.*;
 public class InventoryManager {
 	
 	
@@ -52,7 +53,25 @@ public class InventoryManager {
     
 //    This will only print if the loop finishes without finding the ID
     System.out.println("Error: Product ID not found");
-
+    }
     
+    //New Method to save data into a Text File
+    public void saveToFile() {
+    	try {
+    		FileWriter writer = new FileWriter("inventory.txt");
+    		for(Product p : productList) {
+    		//Writes fields separated by commas
+    			writer.write(p.getId() + "," + p.getName() +"," + p.getPrice() + "," + p.getStockQuantity() + "\n");
+    			
+    		}
+    		writer.close();
+    		System.out.println("Inventory saved permanently to file");
+    		
+    	}
+    	catch(IOException e) {
+    		System.out.println("Error saving data to file: "+ e.getMessage());
+    	}
+    }
 }
-}
+   
+ 
