@@ -3,6 +3,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         InventoryManager manager = new InventoryManager();
+        manager.loadFromFile();
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=== Welcome to Smart Inventory & Billing System ===");

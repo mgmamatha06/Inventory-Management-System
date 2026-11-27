@@ -72,6 +72,38 @@ public class InventoryManager {
     		System.out.println("Error saving data to file: "+ e.getMessage());
     	}
     }
+    
+    // 5. Load saved data from Text File on startup
+    public void loadFromFile() {
+        File file = new File("inventory.txt");
+        
+        // If no file exists yet (first time running), just skip loading
+        if (!file.exists()) {
+            return;
+        }
+
+        try {
+            Scanner fileScanner = new Scanner(file);
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine();
+                String[] parts = line.split(","); // Split line by commas
+                
+                // Extract the 4 pieces of data and recreate the Product object
+                int id = Integer.parseInt(parts[0]);
+                String name = parts[1];
+                double price = Double.parseDouble(parts[2]);
+                int stock = Integer.parseInt(parts[3]);
+                
+                Product p = new Product(id, name, price, stock);
+                productList.add(p);
+            }
+            fileScanner.close();
+            System.out.println("Previous inventory loaded successfully!");
+        } catch (Exception e) {
+            System.out.println("Error loading data from file: " + e.getMessage());
+        }
+    }
+
 }
    
  
